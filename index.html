@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Platissimo — Aperçu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style> body{font-feature-settings:"ss01","ss02","cv01"} .touch-none{touch-action:none} </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-slate-200">
+    <div class="mx-auto max-w-7xl px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-sm bg-gradient-to-br from-indigo-600 to-indigo-400">P</span>
+        <span class="font-semibold tracking-tight">Platissimo</span>
+      </div>
+      <a href="#contact" class="hidden sm:inline-flex items-center rounded-xl px-4 py-2 text-sm font-medium text-white shadow-sm bg-indigo-600 hover:bg-indigo-700">Demander un devis</a>
+    </div>
+  </div>
+
+  <main class="mx-auto max-w-7xl px-4">
+    <!-- Hero -->
+    <section class="py-16">
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900">
+        Vaisselle professionnelle, <span class="text-indigo-600">conçue pour vous</span>
+      </h1>
+      <p class="mt-4 text-lg text-slate-600">Assiettes et plats personnalisables pour restaurants, hôtels et boutiques. Design, robustesse et contrôle au millimètre.</p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href="#customizer" class="inline-flex items-center rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-sm bg-indigo-600 hover:bg-indigo-700">Essayer l'éditeur</a>
+        <a href="#features" class="inline-flex items-center rounded-xl px-5 py-3 text-sm font-semibold bg-white text-slate-900 ring-1 ring-slate-200 hover:bg-slate-50">Voir la collection</a>
+      </div>
+    </section>
+
+    <!-- Pourquoi -->
+    <section id="features" class="py-12">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Pourquoi Platissimo ?</h2>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="rounded-2xl border bg-white p-6 shadow-sm">
+          <h3 class="font-semibold">Finition premium</h3>
+          <p class="mt-1 text-sm text-slate-600">Porcelaine et grès de haute qualité, résistants au service intensif.</p>
+        </div>
+        <div class="rounded-2xl border bg-white p-6 shadow-sm">
+          <h3 class="font-semibold">Personnalisation avancée</h3>
+          <p class="mt-1 text-sm text-slate-600">Formes, couleurs, motifs et tailles au centimètre.</p>
+        </div>
+        <div class="rounded-2xl border bg-white p-6 shadow-sm">
+          <h3 class="font-semibold">Contrôle des dimensions</h3>
+          <p class="mt-1 text-sm text-slate-600">Visualisation à l'échelle et fiches techniques prêtes à l'impression.</p>
+        </div>
+        <div class="rounded-2xl border bg-white p-6 shadow-sm">
+          <h3 class="font-semibold">Support B2B</h3>
+          <p class="mt-1 text-sm text-slate-600">Accompagnement de la maquette jusqu'à la production.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Éditeur (mini prototype) -->
+    <section id="customizer" class="py-12">
+      <h3 class="text-xl font-semibold text-slate-900">Éditeur de motifs (prototype)</h3>
+      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+        <label class="text-sm">Forme
+          <select id="shape" class="mt-1 w-full rounded-xl border-slate-300 focus:ring-2 focus:ring-slate-400">
+            <option value="round">Ronde</option>
+            <option value="square">Carrée</option>
+            <option value="rectangle">Rectangulaire</option>
+          </select>
+        </label>
+        <label class="text-sm">Taille principale (cm)
+          <input id="sizecm" type="number" min="10" max="40" value="28" class="mt-1 w-full rounded-xl border-slate-300 focus:ring-2 focus:ring-slate-400" />
+        </label>
+        <label class="text-sm">Couleur du pinceau
+          <input id="brushcolor" type="color" value="#111827" class="mt-1 w-full h-10 rounded-xl border-slate-300" />
+        </label>
+      </div>
+      <div class="mt-4 flex items-center gap-4">
+        <label class="text-sm flex-1">Épaisseur du trait
+          <input id="brushsize" type="range" min="1" max="24" value="6" class="mt-1 w-full" />
+        </label>
+        <button id="btnclear" class="rounded-xl px-4 py-2 ring-1 ring-slate-200 bg-white hover:bg-slate-50 text-sm">Effacer</button>
+        <button id="btndownload" class="rounded-xl px-4 py-2 text-white text-sm bg-indigo-600 hover:bg-indigo-700">Télécharger PNG</button>
+      </div>
+      <div class="relative mt-6">
+        <canvas id="draw" width="420" height="420" class="rounded-2xl bg-white border border-slate-200 touch-none"></canvas>
+        <canvas id="overlay" width="420" height="420" class="absolute inset-0 pointer-events-none"></canvas>
+      </div>
+      <p class="mt-2 text-xs text-slate-500">Échelle approximative (8 px ≈ 1 cm). Ce module sera remplacé par l'éditeur vectoriel complet.</p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-12">
+      <h3 class="text-xl font-semibold text-slate-900">Demander un devis</h3>
+      <form id="quote" class="mt-6 grid grid-cols-1 gap-4 max-w-xl">
+        <input name="nom" placeholder="Nom" required class="rounded-xl border-slate-300 focus:ring-2 focus:ring-slate-400 px-3 py-2" />
+        <input type="email" name="email" placeholder="Email" required class="rounded-xl border-slate-300 focus:ring-2 focus:ring-slate-400 px-3 py-2" />
+        <input name="entreprise" placeholder="Entreprise (optionnel)" class="rounded-xl border-slate-300 focus:ring-2 focus:ring-slate-400 px-3 py-2" />
+        <textarea name="message" placeholder="Votre message" rows="4" required class="rounded-xl border-slate-300 focus:ring-2 focus:ring-slate-400 px-3 py-2"></textarea>
+        <div class="flex items-center gap-3">
+          <button class="rounded-xl px-5 py-3 text-white font-semibold bg-indigo-600 hover:bg-indigo-700">Envoyer</button>
+          <a href="mailto:contactplatissimo@gmail.com" class="text-sm underline">ou écrire à contactplatissimo@gmail.com</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 py-10">
+    <div class="mx-auto max-w-7xl px-4 text-sm text-slate-500">© <span id="year"></span> Platissimo. Tous droits réservés.</div>
+  </footer>
+
+  <!-- JS del mini editor y mailto -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const canvas = document.getElementById('draw');
+    const overlay = document.getElementById('overlay');
+    const ctx = canvas.getContext('2d');
+    const octx = overlay.getContext('2d');
+    const pxPerCm = 8, size = 420;
+    let isDrawing = false, last = null;
+
+    function getRect() {
+      const cm = Number(document.getElementById('sizecm').value || 28);
+      const shape = document.getElementById('shape').value;
+      let w = cm * pxPerCm, h = cm * pxPerCm;
+      if (shape === 'rectangle'){ w = cm * pxPerCm * 1.2; h = cm * pxPerCm * 0.8; }
+      const margin = 20;
+      const scale = Math.min((size - margin*2)/w, (size - margin*2)/h, 1);
+      w *= scale; h *= scale;
+      const x = (size - w)/2, y = (size - h)/2;
+      return {x,y,w,h,shape};
+    }
+
+    function drawOverlay() {
+      octx.clearRect(0,0,size,size);
+      const {x,y,w,h,shape} = getRect();
+      octx.save();
+      octx.shadowColor = "rgba(0,0,0,0.12)";
+      octx.shadowBlur = 24;
+      octx.shadowOffsetY = 12;
+      octx.fillStyle = "#f8fafc";
+      if (shape === 'round') {
+        octx.beginPath(); octx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2); octx.fill();
+        octx.lineWidth = 2; octx.strokeStyle = "#e2e8f0"; octx.stroke();
+      } else {
+        const r=16;
+        octx.beginPath();
+        octx.moveTo(x+r,y); octx.arcTo(x+w,y,x+w,y+h,r); octx.arcTo(x+w,y+h,x,y+h,r);
+        octx.arcTo(x,y+h,x,y,r); octx.arcTo(x,y,x+w,y,r); octx.closePath(); octx.fill();
+        octx.lineWidth = 2; octx.strokeStyle = "#e2e8f0"; octx.stroke();
+      }
+      const startX=20, startY=size-30, cmLen=20;
+      octx.restore();
+      octx.beginPath(); octx.moveTo(startX,startY); octx.lineTo(startX+cmLen*pxPerCm,startY); octx.lineWidth=2; octx.strokeStyle="#94a3b8"; octx.stroke();
+      for(let i=0;i<=cmLen;i++){ octx.beginPath(); octx.moveTo(startX+i*pxPerCm, startY-(i%5===0?10:6)); octx.lineTo(startX+i*pxPerCm, startY+6); octx.lineWidth=1.5; octx.strokeStyle="#94a3b8"; octx.stroke(); }
+      octx.font="12px ui-sans-serif, system-ui"; octx.fillStyle="#64748b"; octx.fillText("0 cm", startX-4, startY+18); octx.fillText("20 cm", startX+cmLen*pxPerCm-18, startY+18);
+    }
+
+    function resetCanvas(){ ctx.clearRect(0,0,size,size); ctx.fillStyle="#fff"; ctx.fillRect(0,0,size,size); drawOverlay(); }
+    resetCanvas();
+
+    canvas.addEventListener('mousedown', e => { isDrawing = true; last = {x:e.offsetX,y:e.offsetY}; });
+    canvas.addEventListener('mouseup', () => { isDrawing = false; last = null; });
+    canvas.addEventListener('mouseleave', () => { isDrawing = false; last = null; });
+    canvas.addEventListener('mousemove', e => {
+      if(!isDrawing) return;
+      const color = document.getElementById('brushcolor').value;
+      const sizeB = Number(document.getElementById('brushsize').value || 6);
+      ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=color; ctx.lineWidth=sizeB;
+      ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(e.offsetX,e.offsetY); ctx.stroke();
+      last = {x:e.offsetX,y:e.offsetY};
+    });
+
+    document.getElementById('shape').addEventListener('change', resetCanvas);
+    document.getElementById('sizecm').addEventListener('input', resetCanvas);
+    document.getElementById('btnclear').addEventListener('click', resetCanvas);
+    document.getElementById('btndownload').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = `platissimo-motif-${Date.now()}.png`;
+      a.href = canvas.toDataURL('image/png'); a.click();
+    });
+
+    // Form: mailto
+    document.getElementById('quote').addEventListener('submit', e => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const to = "contactplatissimo@gmail.com";
+      const subject = encodeURIComponent("Demande de devis — Platissimo");
+      const body = encodeURIComponent(
+        `Nom: ${data.get('nom')||''}\nEmail: ${data.get('email')||''}\nEntreprise: ${data.get('entreprise')||''}\nMessage:\n${data.get('message')||''}`
+      );
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      setTimeout(()=>alert("Si no se abre tu email, escríbenos a contactplatissimo@gmail.com"),800);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
